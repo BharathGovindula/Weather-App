@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Weather Forecast</h1>
+            <div class="auth-container">
+                <button id="loginBtn" class="auth-btn">Login</button>
+                <button id="logoutBtn" class="auth-btn hidden">Logout</button>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="cityInput" placeholder="Enter city name...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="weather-container hidden" id="weatherContainer">
+            <div class="current-weather">
+                <h2 id="cityName">City Name</h2>
+                <div class="weather-info">
+                    <div class="weather-icon">
+                        <img id="weatherIcon" src="" alt="Weather Icon">
+                    </div>
+                    <div class="weather-details">
+                        <p id="temperature">Temperature: --°C</p>
+                        <p id="weatherDescription">Description: --</p>
+                        <p id="humidity">Humidity: --%</p>
+                        <p id="windSpeed">Wind Speed: -- m/s</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+
+            <div class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <button id="forecastBtn" class="forecast-btn">View Forecast</button>
+                <div id="forecastContainer" class="forecast-container hidden"></div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+                <p id="loginError" class="error-message hidden">Invalid credentials</p>
+                <p class="test-credentials">For testing, use:<br>Email: eve.holt@reqres.in<br>Password: cityslicka</p>
+            </div>
+        </div>
+
+        <div id="loader" class="loader hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- Google Maps API will be loaded here with your API key -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCor9Gat-UysGkzw3uTG3IhCZIpVQao9CU&callback=initMap"></script>
+</body>
+</html>
